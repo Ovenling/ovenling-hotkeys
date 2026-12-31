@@ -1,0 +1,17 @@
+[package]
+name = "ovenling-shortcut-editor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Recording controls for Ovenling global shortcuts"
+
+[dependencies]
+ovenling-ui = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473", default-features = false }
+egui = { version = ">=0.33.3, <0.38", default-features = false }
+ovenling-hotkeys = { path = ".." }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+raw-window-handle = "0.6"
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-protocols = { version = "0.32", features = ["client", "unstable"] }
